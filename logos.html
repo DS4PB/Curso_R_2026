@@ -1,0 +1,12 @@
+<script>
+  // Insere o logo do departamento no canto inferior esquerdo de todos os slides
+  document.addEventListener("DOMContentLoaded", function () {
+    var reveal = document.querySelector(".reveal");
+    if (!reveal) return;
+    var img = document.createElement("img");
+    img.className = "logo-rodape";
+    img.src = "imagens/logo genética png.png";
+    img.alt = "Departamento de Genética";
+    reveal.appendChild(img);
+  });
+</script>
