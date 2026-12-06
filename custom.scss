@@ -1,5 +1,5 @@
 /*-- scss:defaults --*/
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap');
 
 $vinho: #741821;
 $verde: #75A512;
@@ -9,28 +9,31 @@ $creme: #f7f3f1;
 $body-bg: #ffffff;
 $body-color: #2b2b2b;
 $link-color: $vinho;
-$font-family-sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+/* A fonte importada agora é de fato usada (antes vinha depois da Helvetica) */
+$font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-family-monospace: "Fira Code", Menlo, Consolas, monospace;
 $presentation-heading-font: $font-family-sans-serif;
 $presentation-heading-color: $vinho;
 $presentation-font-size-root: 34px;
+$code-block-font-size: 0.62em;
+$code-color: $vinho;
 
 
 /*-- scss:rules --*/
 
-/* ========== LAYOUT BASE: tudo centralizado (vertical e horizontal) ========== */
-/* CORRIGIDO: antes era ".reveal .slides > section.present", que pegava o bloco
-   "stack" criado pelos títulos "#" e não os slides de dentro dele.
-   Agora vale para qualquer slide, exceto os blocos stack. */
+/* ========== LAYOUT BASE ========== */
+/* Vale para qualquer slide, exceto os blocos "stack" criados pelos títulos "#".
+   Conteúdo começa no topo (abaixo do título) e o texto fica ALINHADO À ESQUERDA. */
 .reveal .slides section.present:not(.stack) {
   display: flex !important;
   flex-direction: column;
-  justify-content: center;   /* vertical */
-  align-items: center;       /* horizontal */
-  gap: .5em;                 /* NOVO: espaço entre blocos (os <p> têm margin 0) */
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: .5em;
   height: 100% !important;
   box-sizing: border-box;
-  padding: 100px 56px 60px !important;  /* topo reserva a faixa do título */
-  text-align: center;
+  padding: 100px 56px 60px !important;
+  text-align: left;
 }
 
 /* Título como faixa fixa no topo: não "pula" entre slides */
@@ -47,13 +50,15 @@ $presentation-font-size-root: 34px;
 }
 .reveal .slides section > h2:empty { display: none; }
 
+/* Slides mais cheios: use {.smaller} */
+.reveal .slides section.smaller { font-size: .85em; }
+
 /* ========== MARCADORES VERDES ========== */
 .reveal ul li::marker,
 .reveal ol li::marker { color: $verde; font-weight: 700; }
 
-/* NOVO: listas, código e saídas do R alinhados à esquerda */
-.reveal .slides section ul,
-.reveal .slides section ol { text-align: left; }
+/* ========== CÓDIGO E SAÍDAS DO R ========== */
+/* código = faixa vinho | resultado do R = fundo creme com faixa verde */
 .reveal .slides section .cell,
 .reveal .slides section div.sourceCode,
 .reveal .slides section pre {
@@ -61,24 +66,79 @@ $presentation-font-size-root: 34px;
   max-width: 1050px;
   text-align: left;
 }
-/* NOVO: tabelas centralizadas */
-.reveal .slides section table { margin-left: auto; margin-right: auto; }
+.reveal .slides section div.sourceCode {
+  border-left: 6px solid $vinho;
+  border-radius: 0 8px 8px 0;
+  margin: .3em 0 .2em;
+  box-shadow: none;
+}
+.reveal .slides section pre {
+  box-shadow: none;
+  margin: 0;
+}
+.reveal .slides section .cell-output pre {
+  background: $creme;
+  border-left: 6px solid $verde;
+  border-radius: 0 8px 8px 0;
+  margin: .1em 0 .5em;
+}
+.reveal .slides section .cell-output-stderr pre,
+.reveal .slides section .cell-output-error pre {
+  background: #f9e9eb;
+  border-left-color: $vinho;
+}
+.reveal .slides section ul,
+.reveal .slides section ol { text-align: left; }
+
+/* ========== TABELAS ========== */
+.reveal .slides section table {
+  margin-left: 0; margin-right: auto;
+  font-size: .8em;
+  border-collapse: collapse;
+}
+.reveal .slides section table th {
+  background: $vinho; color: #fff;
+  padding: .35em .8em;
+  border: 0;
+}
+.reveal .slides section table td {
+  padding: .3em .8em;
+  border-bottom: 1px solid #e4dcd8;
+}
+.reveal .slides section table tbody tr:nth-child(even) td { background: $creme; }
 
 /* ========== IMAGENS ========== */
 .reveal .slides section img {
   display: block;
+  align-self: center;
   margin: 0 auto;
   max-width: 100%;
-  max-height: 600px;
-  width: auto; height: auto;
+  max-height: 520px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   border: 0; box-shadow: none; background: none;
 }
+/* O Quarto aplica "r-stretch" (JS) e fixa uma altura que não considera o título
+   e o padding do layout, o que distorce/corta a imagem. */
+.reveal .slides section img.r-stretch,
+.reveal .slides section img.stretch {
+  height: auto !important;
+  max-height: 520px !important;
+  object-fit: contain;
+}
+/* uso: ![](imagens/plantas.png){.plantas .nostretch} */
+.reveal .slides section img.plantas {
+  max-height: 200px !important;
+  height: auto !important;
+}
 .reveal .slides section figure,
 .reveal .slides section .quarto-figure { margin: 0; width: 100%; }
+.reveal .slides section figcaption,
+.reveal .slides section .caption { text-align: center; font-size: .6em; color: $cinza; }
 .reveal .slides section p { margin: 0; }
 .reveal .slides section p:has(img) { display: flex; justify-content: center; }
-.reveal .slides section .foto img {      /* use ![](x.jpg){.foto} em fotos */
+.reveal .slides section .foto img {
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(0,0,0,.22);
 }
@@ -91,7 +151,113 @@ $presentation-font-size-root: 34px;
   width: 100%;
   gap: 28px;
 }
-.reveal .column { text-align: center; }
+.reveal .column { text-align: left; }
+
+/* ========== CAIXAS DIDÁTICAS ========== */
+/* uso:  ::: {.pratica}  ...  :::     (também .atencao, .erro, .objetivos) */
+.reveal .pratica,
+.reveal .atencao,
+.reveal .erro,
+.reveal .objetivos {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: .5em 0;
+  padding: 1.7em 1.1em .6em 1.1em;
+  border-left: 8px solid $verde;
+  border-radius: 0 10px 10px 0;
+  font-size: .92em;
+  text-align: left;
+}
+.reveal .pratica::before,
+.reveal .atencao::before,
+.reveal .erro::before,
+.reveal .objetivos::before {
+  position: absolute;
+  top: .45em; left: 1.1em;
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.reveal .pratica   { background: #eef5dd; border-color: $verde; }
+.reveal .pratica::before   { content: "Vamos praticar!"; color: #4d6f08; }
+.reveal .atencao   { background: #fff4d6; border-color: #d9a400; }
+.reveal .atencao::before   { content: "Atenção"; color: #8a6500; }
+.reveal .erro      { background: #f9e9eb; border-color: $vinho; }
+.reveal .erro::before      { content: "Erros comuns"; color: $vinho; }
+.reveal .objetivos { background: $creme; border-color: $vinho; }
+.reveal .objetivos::before { content: "Ao final deste bloco você será capaz de"; color: $vinho; }
+.reveal .pratica ol, .reveal .pratica ul,
+.reveal .erro ol, .reveal .erro ul,
+.reveal .objetivos ul, .reveal .objetivos ol { margin: 0; }
+.reveal .pratica li, .reveal .erro li, .reveal .objetivos li { margin: .25em 0; }
+
+/* faixa de lembrete (ex.: alturas das plantas) */
+.reveal .faixa {
+  background: $creme;
+  border-radius: 8px;
+  padding: .3em .9em;
+  font-size: .62em;
+  color: $cinza;
+}
+
+/* ========== DIAGRAMAS ========== */
+/* vetor em caixinhas com índices */
+.reveal .vetor {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: .45em; margin: .4em 0;
+}
+.reveal .vetor .vnome {
+  font-family: $font-family-monospace;
+  color: $vinho; font-weight: 700;
+  margin-right: .5em; padding-bottom: .15em;
+}
+.reveal .vetor .cx { display: flex; flex-direction: column; align-items: center; }
+.reveal .vetor .cx .v {
+  min-width: 2.1em; text-align: center;
+  padding: .25em .4em;
+  border: 3px solid $vinho; background: #fff;
+  font-family: $font-family-monospace; font-weight: 500;
+}
+.reveal .vetor .cx .i { color: $cinza; font-size: .6em; margin-top: .2em; font-family: $font-family-monospace; }
+.reveal .vetor .cx.sel .v { background: $verde; border-color: $verde; color: #fff; }
+
+/* anatomia do data frame */
+.reveal table.df { margin: .3em auto; font-size: .85em; }
+.reveal table.df tr.lin td { background: #dcebb8; font-weight: 600; }
+
+/* fluxo (setas entre etapas) */
+.reveal .fluxo {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: .5em; margin: .4em 0;
+}
+.reveal .fluxo .passo {
+  background: $creme;
+  border: 3px solid $verde; border-radius: 10px;
+  padding: .35em .7em;
+  font-size: .68em; text-align: center; line-height: 1.25;
+}
+.reveal .fluxo .passo code { font-size: .95em; }
+.reveal .fluxo .seta { color: $vinho; font-size: 1.1em; font-weight: 700; }
+
+/* quatro painéis (interface do RStudio) */
+.reveal .quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7em;
+  width: 100%;
+}
+.reveal .quad > div {
+  background: $creme;
+  border-top: 6px solid $vinho;
+  border-radius: 8px;
+  padding: .5em .9em;
+  font-size: .75em;
+  line-height: 1.3;
+}
+.reveal .quad > div:nth-child(2),
+.reveal .quad > div:nth-child(3) { border-top-color: $verde; }
 
 /* ========== SLIDES DE TEXTO ========== */
 .reveal .texto {
@@ -115,6 +281,11 @@ $presentation-font-size-root: 34px;
 
 /* ========== DIVISÓRIAS / ENCERRAMENTO ========== */
 /* Uso no .qmd:  # Título {.divisoria background-color="#741821"} */
+.reveal .slides section.divisoria.present:not(.stack) {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 .reveal .slides section.divisoria > h1,
 .reveal .slides section.divisoria > h2 {
   position: static; background: none; border: 0; height: auto;
@@ -125,41 +296,19 @@ $presentation-font-size-root: 34px;
 .reveal .divisoria a { color: #fff; text-decoration: underline; }
 .reveal .divisoria .contato { font-size: .6em; margin-top: 1.2em; color: #f1e3e5; line-height: 1.6; }
 
-/* ========== CAPA ========== */
-.reveal .slides section.capa.present {
-  justify-content: space-evenly;
-  padding: 40px 56px !important;
-}
-.capa-topo {
-  display: flex; align-items: center; justify-content: space-between;
-  width: 100%; gap: 32px;
-}
-.capa-topo img { height: 45px !important; width: auto !important; max-height: none !important; margin: 0 !important; }
-.capa-inst { font-size: .6em; line-height: 1.4; color: $cinza; text-align: center; }
-.capa-titulo {
-  font-weight: 700; font-size: 1.75em; line-height: 1.2;
-  color: $vinho; max-width: 1000px;
-  padding-bottom: .35em; border-bottom: 5px solid $verde;
-}
-.capa-autor { font-size: .85em; }
-.capa-rodape { font-size: .5em; color: $cinza; line-height: 1.5; }
-
 /* ========== LOGOS NOS CANTOS INFERIORES ========== */
-/* Direita: logo do laboratório (o "logo:" do YAML, nativo do Quarto) */
 .reveal .slide-logo {
   left: auto !important; right: 18px !important;
   bottom: 12px !important;
-  height: 44px !important; max-height: 44px !important;   /* tamanho: ajuste aqui */
+  height: 44px !important; max-height: 44px !important;
   width: auto !important;
 }
-/* Esquerda: logo do departamento (inserido por logos.html,
-   que precisa estar em "include-after-body" no YAML) */
 .reveal .logo-rodape {
   position: fixed; left: 45px; bottom: 28px;
-  height: 30px; width: auto;                              /* mesmo tamanho do outro */
+  height: 30px; width: auto;
   margin: 0; border: 0; box-shadow: none; z-index: 20;
 }
-/* Os dois somem na capa, que já tem os logos grandes */
+/* Os dois somem na capa (a classe capa-ativa é marcada pelo logos.html) */
 .reveal.capa-ativa .slide-logo,
 .reveal.capa-ativa .logo-rodape { display: none !important; }
 
@@ -172,13 +321,13 @@ $presentation-font-size-root: 34px;
 }
 .reveal .progress { color: $verde; height: 6px; }
 
-/* ========== SLIDES DAS ETAPAS: selo à esquerda sempre do mesmo tamanho ========== */
+/* ========== SLIDES DAS ETAPAS ========== */
 .reveal .column.etapa-col {
   flex: 0 0 280px !important;
   width: 280px !important;
 }
 .reveal .slides section .etapa-col img {
-  width: 260px;            /* tamanho do selo: ajuste aqui */
+  width: 260px;
   height: 260px;
   max-height: none;
   object-fit: contain;
@@ -190,16 +339,65 @@ $presentation-font-size-root: 34px;
 }
 
 /* ========== DESTAQUES DE COR NO TEXTO ========== */
-.reveal .vinho {
-  color: $vinho;
-  font-weight: 700; // opcional: deixa em negrito
+.reveal .vinho { color: $vinho; font-weight: 700; }
+.reveal .verde { color: $verde; font-weight: 700; }
+.reveal .cinza { color: $cinza; }
+
+/* ========== CAPA ASSIMÉTRICA (1/3 VINHO / 2/3 CONTEÚDO) ========== */
+.reveal .slides section.capa.present {
+  position: relative;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left;
 }
 
-.reveal .verde {
-  color: $verde;
-  font-weight: 700; // opcional: deixa em negrito
+.capa-lateral {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 33.333%;
+  background-color: $vinho;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 44px;
+  padding: 36px 24px;
+  box-sizing: border-box;
+}
+.capa-lateral img {
+  max-width: 82% !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: 150px !important;
+  object-fit: contain;
+  margin: 0 !important;
 }
 
-.reveal .cinza {
-  color: $cinza;
+.capa-conteudo {
+  margin-left: 33.333%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  padding: 48px 64px;
+  box-sizing: border-box;
 }
+.capa-conteudo .capa-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; gap: 24px;
+}
+.capa-conteudo .capa-inst { font-size: 0.6em; line-height: 1.4; color: $cinza; text-align: left; }
+.capa-conteudo .capa-titulo {
+  font-weight: 700; font-size: 1.75em; line-height: 1.2;
+  color: $vinho; width: 100%;
+  padding-bottom: 0.35em; border-bottom: 5px solid $verde;
+}
+.capa-conteudo .capa-aula {
+  display: block; margin-top: .3em;
+  font-size: .5em; font-weight: 600; color: $cinza;
+}
+.capa-conteudo .capa-autor { font-size: 0.85em; }
+.capa-conteudo .capa-rodape { font-size: 0.5em; color: $cinza; line-height: 1.5; }
