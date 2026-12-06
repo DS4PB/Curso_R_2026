@@ -1,0 +1,623 @@
+---
+pagetitle: "Primeiros passos no R | Dia 2"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    width: 1280
+    height: 720
+    slide-number: c/t
+    progress: true
+    hash: true
+    transition: none
+    code-copy: true
+    code-line-numbers: false
+    logo: "imagens/Logo Lab de Ciência de Dados-03.png"
+    include-after-body: logos.html
+    fig-width: 8
+    fig-height: 4.4
+    fig-align: center
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## {.capa data-menu-title="Capa" data-visibility="uncounted"}
+
+::: {.capa-lateral}
+![](imagens/Logo%20Lab%20de%20Ciência%20de%20Dados-06.png){fig-alt="Logo do Laboratório"}
+
+![](imagens/01-Esalq-Versao-completa-Digital.png){fig-alt="Logo ESALQ/USP"}
+:::
+
+::: {.capa-conteudo}
+::: {.capa-topo}
+::: {.capa-inst}
+Curso de R • ESALQ/USP
+:::
+:::
+
+::: {.capa-titulo}
+Primeiros passos no R
+[Dia 2 | Organização, resumo e visualização de dados]{.capa-aula}
+:::
+
+::: {.capa-autor}
+DS4PB Lab
+:::
+
+::: {.capa-rodape}
+Piracicaba, SP • 2026
+:::
+:::
+
+## Roteiro de hoje
+
+1. Revisão rápida do Dia 1
+2. Data frames: reunindo vetores em tabelas
+3. Estatística descritiva
+4. Gráficos com `ggplot2`
+5. Desafio com dados reais
+
+::: {.notes}
+Sugestão de tempo (3 h): revisão 0:00-0:10 | data frames 0:10-1:05 | estatística 1:05-1:25 | pausa 10 min | ggplot2 1:35-2:45 | desafio e fechamento 2:45-3:00.
+:::
+
+## Revisão: o que lembramos do Dia 1?
+
+Sem rodar o código, qual será o resultado de cada linha?
+
+```{r}
+#| eval: false
+altura <- c(12, 14, 11, 13, 15)
+altura[2]
+altura * 10
+altura[altura > 13]
+mean(altura)
+```
+
+## Revisão: respostas
+
+```{r}
+altura <- c(12, 14, 11, 13, 15)
+altura[2]
+altura * 10
+altura[altura > 13]
+mean(altura)
+```
+
+# 1. Trabalhando com data frames {.divisoria background-color="#741821"}
+
+::: {.notes}
+Troque os dados de exemplo (Ana, Bruno...) pelos da turma: peça nome, idade e se tem irmãos. Se a turma for grande, use 10 voluntários.
+:::
+
+## Por que data frames?
+
+Até agora, cada informação ficou em um vetor separado. Mas e se quisermos reunir **nome, idade e irmãos** de cada pessoa?
+
+Um **data frame** é uma tabela, como uma planilha:
+
+- cada **linha** é uma observação (uma pessoa)
+- cada **coluna** é uma variável
+- as colunas podem ter tipos diferentes: números, texto, lógicos
+
+<table class="df"><thead><tr><th>nome</th><th>idade</th><th>irmaos</th></tr></thead><tbody><tr><td>Ana</td><td>19</td><td>TRUE</td></tr><tr class="lin"><td>Bruno</td><td>21</td><td>FALSE</td></tr><tr><td>Carla</td><td>20</td><td>TRUE</td></tr></tbody></table>
+
+## Criando os vetores
+
+Coletamos três informações de cada participante: **nome**, **idade** e se possui **irmãos**.
+
+```{r}
+nome   <- c("Ana", "Bruno", "Carla", "Diego", "Elisa",
+            "Fábio", "Gabi", "Hugo", "Iara", "João")
+idade  <- c(19, 21, 20, 22, 19, 23, 21, 20, 25, 21)
+irmaos <- c(TRUE, FALSE, TRUE, TRUE, FALSE,
+            TRUE, FALSE, TRUE, TRUE, FALSE)
+```
+
+Antes de juntar, conferimos se os três têm o mesmo tamanho:
+
+```{r}
+length(nome); length(idade); length(irmaos)
+```
+
+## Criando um data frame
+
+```{r}
+dados_alunos <- data.frame(nome, idade, irmaos)
+dados_alunos
+```
+
+Cada estudante ocupa uma linha; as informações ficam em três colunas.
+
+## E se os vetores tiverem tamanhos diferentes?
+
+```{r}
+#| error: true
+data.frame(nome, idade[-1], irmaos)
+```
+
+::: {.atencao}
+Dez nomes e nove idades: o R não sabe a quem pertence cada idade e recusa. Os vetores precisam ter o **mesmo comprimento**.
+:::
+
+## Conhecendo o data frame
+
+```{r}
+str(dados_alunos)
+```
+
+```{r}
+dim(dados_alunos)    # linhas e colunas
+nrow(dados_alunos)
+ncol(dados_alunos)
+```
+
+No RStudio, `View(dados_alunos)` abre a tabela em uma janela.
+
+## Resumo das variáveis
+
+```{r}
+summary(dados_alunos)
+```
+
+O resultado depende do **tipo** de cada coluna.
+
+## Praticando: conhecendo a tabela {.smaller}
+
+::: {.pratica}
+1. Quantas observações existem no data frame?
+2. Quantas variáveis foram registradas?
+3. Qual o tipo de dado de cada coluna?
+4. Qual a menor e a maior idade?
+:::
+
+## Consultando linhas e colunas: `[linha, coluna]`
+
+```{r}
+dados_alunos[5, 1]      # nome do 5º estudante
+dados_alunos[10, ]      # todas as colunas do 10º
+dados_alunos[, 2]       # todas as linhas da 2ª coluna
+dados_alunos[1:3, 1:2]  # três primeiras linhas, duas primeiras colunas
+```
+
+::: {.atencao}
+Espaço vazio depois da vírgula = "todas as colunas". Antes da vírgula = "todas as linhas".
+:::
+
+## Acessando variáveis pelo nome: `$`
+
+```{r}
+dados_alunos$nome
+dados_alunos$idade
+```
+
+Mais prático: não precisamos lembrar a **posição** da coluna.
+
+## Selecionando com condições
+
+Quem tem 20 anos ou mais?
+
+```{r}
+dados_alunos$idade >= 20
+dados_alunos$nome[dados_alunos$idade >= 20]
+```
+
+Todas as informações dessas pessoas:
+
+```{r}
+dados_alunos[dados_alunos$idade >= 20, ]
+```
+
+## Mais perguntas aos dados
+
+```{r}
+dados_alunos$idade[dados_alunos$nome == "Ana"]
+dados_alunos$nome[dados_alunos$irmaos == FALSE]
+dados_alunos[dados_alunos$irmaos & dados_alunos$idade > 20, ]
+```
+
+São os mesmos conceitos do Dia 1: vetores, índices, operadores relacionais e lógicos.
+
+## Praticando: consultas {.smaller}
+
+::: {.pratica}
+Com `dados_alunos`:
+
+1. Consulte todas as informações do 3º estudante.
+2. Consulte só os nomes dos cinco primeiros.
+3. Quem tem menos de 20 anos?
+4. Quantos estudantes têm 21 anos?
+5. Quem tem irmãos e mais de 20 anos?
+6. Consulte as linhas 2, 4 e 6, só com nome e idade.
+:::
+
+## Erros comuns com data frames
+
+```{r}
+#| error: true
+dados_alunos$Idade
+dados_alunos[, 5]
+```
+
+::: {.erro}
+- `$` é sensível a maiúsculas: `Idade` é diferente de `idade` (devolve `NULL`).
+- `[, 5]` numa tabela de 3 colunas: *undefined columns selected*.
+- Esquecer a vírgula em `[linha, coluna]`: o resultado muda completamente.
+:::
+
+## O que aprendemos: data frames
+
+- `data.frame()` reúne vetores de **mesmo tamanho**
+- `str()`, `summary()`, `dim()` mostram a estrutura
+- `tabela[linha, coluna]` e `tabela$coluna` consultam
+- Condições filtram linhas: `tabela[tabela$idade >= 20, ]`
+
+# 2. Estatística descritiva {.divisoria background-color="#741821"}
+
+## Resumindo as idades da turma
+
+```{r}
+mean(dados_alunos$idade)     # média
+median(dados_alunos$idade)   # mediana
+sd(dados_alunos$idade)       # desvio padrão amostral
+range(dados_alunos$idade)    # menor e maior
+```
+
+```{r}
+unique(dados_alunos$idade)   # valores distintos
+summary(dados_alunos$idade)
+```
+
+## Média × mediana
+
+- **Média:** soma dos valores dividida pelo número de observações.
+- **Mediana:** valor central dos dados ordenados.
+- **Desvio padrão:** o quanto os valores variam em torno da média.
+
+O que acontece se **Iara tiver 60 anos** em vez de 25?
+
+```{r}
+#| output-location: fragment
+idade2 <- dados_alunos$idade
+idade2[9] <- 60
+c(media = mean(idade2), mediana = median(idade2))
+```
+
+A média sobe bastante; a mediana quase não muda.
+
+## Praticando: estatística {.smaller}
+
+::: {.pratica}
+Com as idades da turma:
+
+1. Qual a idade média e a mediana?
+2. Qual o desvio padrão?
+3. Quantos participantes estão acima da média?
+4. Qual a amplitude das idades?
+5. Quais idades diferentes existem?
+:::
+
+# 3. Gráficos com ggplot2 {.divisoria background-color="#741821"}
+
+## Os pinguins de Palmer
+
+Dados reais de **344 pinguins** de três espécies (Adélie, Chinstrap e Gentoo): bico, nadadeira, massa corporal, espécie, ilha, sexo e ano.
+
+```{r}
+#| eval: false
+install.packages("palmerpenguins")   # só uma vez no computador
+install.packages("ggplot2")
+```
+
+```{r}
+library(ggplot2)
+
+pinguins <- as.data.frame(palmerpenguins::penguins)
+names(pinguins) <- c("especie", "ilha", "comprimento_bico",
+                     "profundidade_bico", "comprimento_nadadeira",
+                     "massa_corporal", "sexo", "ano")
+head(pinguins, 3)
+```
+
+## Valores ausentes (`NA`)
+
+Dados reais têm lacunas, representadas por `NA`.
+
+```{r}
+colSums(is.na(pinguins))
+```
+
+Para simplificar, ficamos só com as linhas completas:
+
+```{r}
+pinguins <- na.omit(pinguins)
+dim(pinguins)
+```
+
+## A gramática dos gráficos
+
+O `ggplot2` constrói o gráfico em **camadas**, somadas com `+`:
+
+::: {.fluxo}
+::: {.passo}
+**dados**<br>`ggplot(data)`
+:::
+::: {.seta}
++
+:::
+::: {.passo}
+**eixos**<br>`aes(x, y)`
+:::
+::: {.seta}
++
+:::
+::: {.passo}
+**forma**<br>`geom_point()`
+:::
+::: {.seta}
++
+:::
+::: {.passo}
+**rótulos**<br>`labs()`
+:::
+::: {.seta}
++
+:::
+::: {.passo}
+**tema**<br>`theme_light()`
+:::
+:::
+
+## Camada 1: os dados e os eixos
+
+```{r}
+#| output-location: slide
+ggplot(data = pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal))
+```
+
+Ainda sem pontos: falta dizer **como** representar os dados.
+
+## Camada 2: os pontos
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal)) +
+  geom_point()
+```
+
+Cada ponto é um pinguim.
+
+## Camada 3: títulos e eixos
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal)) +
+  geom_point(size = 2.5) +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)",
+       title = "Gráfico de dispersão")
+```
+
+## Camada 4: o tema
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal)) +
+  geom_point(size = 2.5) +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)",
+       title = "Gráfico de dispersão") +
+  theme_light()
+```
+
+Experimente também `theme_minimal()`, `theme_dark()` e `theme_bw()`.
+
+## Camada 5: cores por grupo
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal,
+           color = especie)) +
+  geom_point(size = 2.5) +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)",
+       color = "Espécie",
+       title = "Relação entre características corporais") +
+  theme_light()
+```
+
+`color = especie` dentro de `aes()` faz a cor variar por espécie e cria a legenda.
+
+## Linha de regressão
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_nadadeira, y = massa_corporal)) +
+  geom_point(aes(color = especie), size = 2.5) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)",
+       color = "Espécie") +
+  theme_light()
+```
+
+## Histograma: a distribuição de uma variável
+
+```{r}
+#| output-location: slide
+ggplot(pinguins, aes(x = massa_corporal)) +
+  geom_histogram(bins = 20, color = "white", fill = "#741821") +
+  labs(x = "Massa corporal (g)", y = "Frequência",
+       title = "Distribuição da massa corporal") +
+  theme_light()
+```
+
+Experimente trocar `bins = 20` por 10 e por 30.
+
+## Boxplot: comparando grupos
+
+```{r}
+#| output-location: slide
+ggplot(pinguins, aes(x = especie, y = massa_corporal, fill = especie)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.15, size = 1.2, alpha = 0.5) +
+  labs(x = "Espécie", y = "Massa corporal (g)",
+       title = "Massa corporal por espécie") +
+  theme_light() +
+  theme(legend.position = "none")
+```
+
+## Gráfico de barras: contagens
+
+```{r}
+#| output-location: slide
+ggplot(pinguins, aes(x = ilha)) +
+  geom_bar(fill = "#75A512", color = "black") +
+  labs(x = "Ilha", y = "Número de pinguins",
+       title = "Pinguins por ilha") +
+  theme_light()
+```
+
+`geom_bar()` conta sozinho as observações de cada categoria.
+
+## Salvando o gráfico
+
+Guarde o gráfico em um objeto e use `ggsave()`:
+
+```{r}
+#| eval: false
+grafico_final <- ggplot(pinguins,
+                        aes(x = comprimento_nadadeira, y = massa_corporal,
+                            color = especie)) +
+  geom_point(size = 2.5) +
+  theme_light()
+
+ggsave("grafico_pinguins.png", plot = grafico_final,
+       width = 8, height = 5, dpi = 300)
+```
+
+O arquivo vai para a **pasta de trabalho** do projeto.
+
+## Erros comuns no ggplot
+
+::: {.erro}
+- **Esquecer** `library(ggplot2)`: *could not find function "ggplot"*.
+- O `+` precisa ficar no **fim** da linha, nunca no começo da seguinte.
+- Variável fora do `aes()` (`color = especie` sem `aes`) dá erro; fora do `aes()`, só cores fixas (`color = "red"`).
+- Nome de coluna errado: confira com `colnames(pinguins)`.
+:::
+
+## O que aprendemos: ggplot2
+
+- Gráficos em camadas: dados, `aes()`, `geom_*()`, `labs()`, tema
+- `color`/`fill` dentro de `aes()` mapeiam grupos
+- `geom_point()`, `geom_smooth()`, `geom_histogram()`, `geom_boxplot()`, `geom_bar()`
+- `ggsave()` salva o resultado
+
+# 4. Desafio com os pinguins {.divisoria background-color="#741821"}
+
+## Desafio: do jeito que vocês quiserem {.smaller}
+
+::: {.pratica}
+1. Faça um gráfico de dispersão: comprimento do bico × massa corporal.
+2. Colora os pontos por espécie.
+3. Acrescente uma linha de regressão.
+4. Mude título, nomes dos eixos e tema.
+5. Faça um histograma do comprimento das nadadeiras.
+6. Compare a massa corporal entre as espécies com um boxplot.
+7. Faça um gráfico de barras com o número de pinguins por ilha.
+8. Salve um dos gráficos em PNG.
+:::
+
+# Fechamento {.divisoria background-color="#741821"}
+
+## O que aprendemos nos dois dias
+
+::: {.columns}
+::: {.column width="50%"}
+**Dia 1**
+
+- R como calculadora
+- Objetos e vetores
+- Operadores relacionais e lógicos
+:::
+
+::: {.column width="50%"}
+**Dia 2**
+
+- Data frames
+- Estatística descritiva
+- Gráficos com `ggplot2`
+:::
+:::
+
+**Próximos passos:** listas, estruturas `if/for/while`, funções e a família `apply` estão no **material extra**.
+
+# Apêndice: respostas {.divisoria background-color="#741821"}
+
+## Respostas: conhecendo a tabela
+
+```{r}
+nrow(dados_alunos)       # observações
+ncol(dados_alunos)       # variáveis
+str(dados_alunos)        # tipos
+range(dados_alunos$idade)
+```
+
+## Respostas: consultas
+
+```{r}
+dados_alunos[3, ]
+dados_alunos$nome[1:5]
+dados_alunos$nome[dados_alunos$idade < 20]
+sum(dados_alunos$idade == 21)
+dados_alunos$nome[dados_alunos$irmaos & dados_alunos$idade > 20]
+dados_alunos[c(2, 4, 6), c("nome", "idade")]
+```
+
+## Respostas: estatística
+
+```{r}
+mean(dados_alunos$idade); median(dados_alunos$idade)
+sd(dados_alunos$idade)
+sum(dados_alunos$idade > mean(dados_alunos$idade))
+max(dados_alunos$idade) - min(dados_alunos$idade)
+unique(dados_alunos$idade)
+```
+
+## Respostas: pinguins (1 a 4)
+
+```{r}
+#| output-location: slide
+ggplot(pinguins,
+       aes(x = comprimento_bico, y = massa_corporal, color = especie)) +
+  geom_point(size = 2.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Comprimento do bico (mm)", y = "Massa corporal (g)",
+       color = "Espécie", title = "Bico e massa corporal") +
+  theme_minimal()
+```
+
+## Respostas: pinguins (5 a 8)
+
+```{r}
+#| output-location: slide
+ggplot(pinguins, aes(x = comprimento_nadadeira)) +
+  geom_histogram(bins = 20, color = "white", fill = "#741821") +
+  theme_light()
+```
+
+```{r}
+#| eval: false
+# boxplot, barras: ver slides de ggplot2 (troque as variáveis)
+ggsave("meu_grafico.png", width = 8, height = 5, dpi = 300)
+```

@@ -1,0 +1,811 @@
+---
+pagetitle: "Primeiros passos no R | Dia 1"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    width: 1280
+    height: 720
+    slide-number: c/t
+    progress: true
+    hash: true
+    transition: none
+    code-copy: true
+    code-line-numbers: false
+    logo: "imagens/Logo Lab de Ciência de Dados-03.png"
+    include-after-body: logos.html
+    fig-width: 8
+    fig-height: 4.4
+    fig-align: center
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## {.capa data-menu-title="Capa" data-visibility="uncounted"}
+
+::: {.capa-lateral}
+![](imagens/Logo%20Lab%20de%20Ciência%20de%20Dados-06.png){fig-alt="Logo do Laboratório"}
+
+![](imagens/01-Esalq-Versao-completa-Digital.png){fig-alt="Logo ESALQ/USP"}
+:::
+
+::: {.capa-conteudo}
+::: {.capa-topo}
+::: {.capa-inst}
+Curso de R • ESALQ/USP
+:::
+:::
+
+::: {.capa-titulo}
+Primeiros passos no R
+[Dia 1 | Conhecendo o R: calculadora, objetos, vetores e lógica]{.capa-aula}
+:::
+
+::: {.capa-autor}
+DS4PB Lab
+:::
+
+::: {.capa-rodape}
+Piracicaba, SP • 2026
+:::
+:::
+
+## Quem somos nós
+
+::: {.columns}
+::: {.column width="50%"}
+**Angélica Costa Malheiros**
+
+![](imagens/angélica.jpg){.foto width="40%"}
+
+Eng. Florestal, Doutoranda em Genética e Melhoramento de Plantas
+:::
+
+::: {.column width="50%"}
+**Bruna Marques Moreno**
+
+![](imagens/bruna.jpg){.foto width="40%"}
+
+Eng. Agrônoma, Doutoranda em Genética e Melhoramento de Plantas
+:::
+:::
+
+## O curso em dois dias
+
+::: {.columns}
+::: {.column width="50%"}
+**Dia 1 (hoje): fundamentos**
+
+1. Conhecendo o R e o RStudio
+2. R como calculadora
+3. Criando objetos
+4. Trabalhando com vetores
+5. Operadores lógicos
+6. Desafio final
+:::
+
+::: {.column width="50%"}
+**Dia 2: dados e gráficos**
+
+1. Data frames
+2. Estatística descritiva
+3. Gráficos com ggplot2
+4. Desafio com dados reais
+
+*Listas, `if/for/while`, funções e a família `apply` ficam no material extra.*
+:::
+:::
+
+::: {.notes}
+Sugestão de tempo (3 h): abertura e instalação 0:00-0:25 | calculadora 0:25-0:55 | objetos 0:55-1:20 | pausa 10 min | vetores 1:30-2:10 | lógicos 2:10-2:40 | desafio final 2:40-3:00.
+:::
+
+## Onde queremos chegar
+
+Ao final dos dois dias, vocês vão conseguir fazer isto sozinhos:
+
+```{r}
+#| output-location: slide
+library(ggplot2)
+
+ggplot(palmerpenguins::penguins,
+       aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point(size = 2.5) +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)",
+       color = "Espécie",
+       title = "Pinguins de Palmer") +
+  theme_light()
+```
+
+::: {.notes}
+Rode ao vivo, sem explicar o código. A mensagem é: "isto é o destino; hoje aprendemos os alicerces". Requer ggplot2 e palmerpenguins instalados na sua máquina.
+:::
+
+# 1. Conhecendo o R e o RStudio {.divisoria background-color="#741821"}
+
+## R e RStudio: qual é a diferença?
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.destaque}
+**R** é o motor: a linguagem que faz os cálculos, organiza e analisa dados.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.destaque}
+**RStudio** é o painel do carro: o ambiente que facilita escrever, executar e organizar o trabalho.
+:::
+:::
+:::
+
+Instalamos **primeiro o R** e depois o RStudio.
+
+## 1. Fazer o download do **R**
+
+[![](imagens/site_r.png)](https://cloud.r-project.org/)
+
+## 2. Fazer o download do **RStudio**
+
+[![](imagens/download_rstudio.png)](https://docs.posit.co/ide/user/download.html)
+
+## 3. Criar o projeto do R
+
+![](imagens/nova_pasta.gif)
+
+::: {.notes}
+Pare aqui e confirme que todos têm R e RStudio abertos antes de continuar. Reserve ~15 min para resolver instalações.
+:::
+
+## Conhecendo o RStudio
+
+::: {.quad}
+::: {}
+**Script** (alto, à esquerda)
+
+Onde escrevemos e guardamos o código.
+:::
+
+::: {}
+**Ambiente** (alto, à direita)
+
+Mostra os objetos que criamos.
+:::
+
+::: {}
+**Console** (baixo, à esquerda)
+
+Onde o R executa os comandos e mostra os resultados.
+:::
+
+::: {}
+**Arquivos, gráficos e ajuda** (baixo, à direita)
+
+Navegar na pasta, ver gráficos, consultar `?mean`.
+:::
+:::
+
+## Console × Script
+
+- **Console:** bom para testar uma ideia rápida.
+- **Script:** bom para guardar o que funcionou.
+- Para executar uma linha do script: `Ctrl + Enter` (`Cmd + Enter` no Mac).
+- Tudo que vem depois de `#` é **comentário**: o R ignora.
+
+```{r}
+# Isto é um comentário
+12 + 11   # soma de duas alturas
+```
+
+::: {.pratica}
+Abra um script novo (`Ctrl + Shift + N`), escreva `12 + 11` e execute com `Ctrl + Enter`.
+:::
+
+# 2. Usando o R como calculadora {.divisoria background-color="#741821"}
+
+## Nosso experimento
+
+Vamos imaginar que medimos a altura de cinco plantas.
+
+![](imagens/plantas.png){.plantas .nostretch}
+
+::: {.faixa}
+A = 12 cm · B = 14 cm · C = 11 cm · D = 13 cm · E = 15 cm
+:::
+
+Antes de organizar esses dados, vamos aprender algumas **operações matemáticas** no R.
+
+## Adição e subtração
+
+Qual é a soma das alturas das plantas A e C?
+
+```{r}
+#| output-location: fragment
+12+11
+```
+
+Qual é a diferença de altura entre as plantas E e B?
+
+```{r}
+#| output-location: fragment
+15-14
+```
+
+::: {.notes}
+Peça para os alunos preverem o resultado antes de a saída aparecer.
+:::
+
+## Multiplicação e divisão
+
+Três plantas com a altura da planta A: qual a soma de suas alturas?
+
+```{r}
+#| output-location: fragment
+12*3
+```
+
+A soma das alturas das cinco plantas dividida pelo número de plantas:
+
+```{r}
+#| output-location: fragment
+(12+14+11+13+15)/5
+```
+
+## Divisão inteira e resto
+
+Temos **15 plantas** para distribuir igualmente em **4 grupos**, sem dividir nenhuma planta.
+
+```{r}
+15/4
+```
+
+Não podemos colocar 3,75 plantas em cada grupo! Usamos dois operadores novos:
+
+- `%/%`: divisão inteira (quantas plantas inteiras por grupo)
+- `%%`: resto da divisão (quantas plantas sobram)
+
+```{r}
+15 %/% 4
+15 %% 4
+```
+
+## Praticando: divisão inteira {.smaller}
+
+::: {.pratica}
+**17 plantas** para **5 grupos**:
+
+1. Quantas plantas inteiras ficarão em cada grupo?
+2. Quantas plantas sobrarão?
+:::
+
+## Potências, raízes e logaritmos
+
+```{r}
+3^2          # potência (também: 3**2)
+sqrt(144)    # raiz quadrada
+8^(1/3)      # raiz cúbica
+log(100)     # logaritmo natural
+log10(100)   # logaritmo na base 10
+log(8, base = 2)
+```
+
+## Ordem das operações
+
+O R segue a ordem da matemática. **Parênteses** mudam a ordem:
+
+```{r}
+4*3-9
+(4*3)-9
+4*(3-9)
+```
+
+## Sequências com `:`
+
+```{r}
+1:5        # as cinco plantas
+10:-10     # o R entende que é decrescente
+(4:9) * 2  # opera sobre todos os elementos
+```
+
+## Desafio: o que será impresso?
+
+```{r}
+#| eval: false
+5:2 * 3 + 10
+5:(2 * 3 + 10)
+```
+
+**Por que os resultados são diferentes?**
+
+Escreva sua previsão antes de executar.
+
+## Desafio: resposta
+
+```{r}
+5:2 * 3 + 10
+5:(2 * 3 + 10)
+```
+
+- No primeiro, o `:` vem **antes** de `*` e `+`: o R gera `5:2` e depois opera sobre cada elemento.
+- No segundo, os parênteses forçam o cálculo de `2 * 3 + 10 = 16` antes da sequência.
+
+## Praticando: calculadora {.smaller}
+
+::: {.pratica}
+Com as alturas das plantas (12, 14, 11, 13 e 15 cm), escreva comandos para:
+
+1. Somar as alturas das plantas 2, 3 e 5.
+2. Calcular a diferença entre a planta mais alta e a mais baixa.
+3. Calcular a altura média usando uma expressão matemática.
+4. Criar uma sequência de 1 a 10 e multiplicar todos os valores por 3.
+:::
+
+## Erros comuns na calculadora
+
+::: {.erro}
+- **Parêntese aberto:** o console mostra `+` e espera você terminar. Complete o comando ou aperte `Esc`.
+- **Vírgula decimal:** o R usa **ponto**. `3.75`, não `3,75`.
+- **Esquecer o operador:** `2(3+4)` dá erro; o correto é `2*(3+4)`.
+:::
+
+## O que aprendemos: calculadora
+
+- Operações: `+`, `-`, `*`, `/`, `^`, `%/%`, `%%`
+- Funções: `sqrt()`, `log()`, `log10()`
+- Parênteses mudam a ordem das operações
+- O operador `:` cria sequências
+
+# 3. Criando e armazenando objetos {.divisoria background-color="#741821"}
+
+## Por que usar objetos?
+
+E se precisássemos usar os mesmos valores várias vezes?
+
+Um **objeto** é uma "caixa com etiqueta": guardamos um valor e damos um nome a ele.
+
+::: {.fluxo}
+::: {.passo}
+nome<br>`planta1`
+:::
+::: {.seta}
+&larr;
+:::
+::: {.passo}
+operador de atribuição<br>`<-`
+:::
+::: {.seta}
+&larr;
+:::
+::: {.passo}
+valor<br>`12`
+:::
+:::
+
+Atalho no RStudio: `Alt + -` digita o `<-`.
+
+## Criando objetos
+
+```{r}
+planta1 <- 12
+planta2 <- 14
+planta3 <- 11
+planta4 <- 13
+planta5 <- 15
+```
+
+Para consultar o valor, basta escrever o nome:
+
+```{r}
+planta1
+```
+
+Olhe o painel **Ambiente**: os objetos apareceram lá.
+
+## Outras formas de criar e visualizar
+
+Com parênteses (cria e mostra):
+
+```{r}
+(planta6 <- 16)
+```
+
+Com ponto e vírgula:
+
+```{r}
+planta6 <- 16; planta6
+```
+
+::: {.callout-warning}
+O R diferencia maiúsculas de minúsculas. `planta1` e `Planta1` são objetos diferentes.
+:::
+
+## Operações com objetos
+
+```{r}
+planta1 + planta3
+planta5 - planta2
+```
+
+Altura média das cinco plantas, guardada em um novo objeto:
+
+```{r}
+media_altura <- (planta1+planta2+planta3+planta4+planta5)/5
+media_altura
+```
+
+## Removendo objetos
+
+```{r}
+rm(planta6)
+```
+
+Se consultarmos um objeto removido, o R mostra um erro:
+
+```{r}
+#| error: true
+planta6
+```
+
+## Praticando: objetos {.smaller}
+
+::: {.pratica}
+1. Crie um objeto `amplitude` com a diferença de altura entre as plantas 5 e 3.
+2. Consulte o valor armazenado nele.
+3. Crie um objeto `dobro` com o dobro da altura da planta 4.
+:::
+
+## Erros comuns com objetos
+
+```{r}
+#| error: true
+Planta1
+```
+
+::: {.erro}
+- `object not found`: nome escrito diferente (maiúscula, acento) ou objeto ainda não criado.
+- Nomes não podem ter espaço nem começar com número: use `media_altura`.
+- Aspas **criam texto**: `"planta1"` não é o objeto `planta1`.
+:::
+
+## O que aprendemos: objetos
+
+- `<-` guarda um valor com um nome
+- Digitar o nome mostra o valor
+- Objetos entram em contas como se fossem os próprios valores
+- `rm()` remove objetos
+
+# 4. Trabalhando com vetores {.divisoria background-color="#741821"}
+
+## Por que vetores?
+
+Imagine 100 ou 1.000 plantas. Criar um objeto para cada uma seria prático?
+
+Um **vetor** guarda vários valores **do mesmo tipo** em um único objeto, cada um com sua posição (índice).
+
+<div class="vetor"><span class="vnome">altura</span><div class="cx"><div class="v">12</div><div class="i">[1]</div></div><div class="cx"><div class="v">14</div><div class="i">[2]</div></div><div class="cx"><div class="v">11</div><div class="i">[3]</div></div><div class="cx"><div class="v">13</div><div class="i">[4]</div></div><div class="cx"><div class="v">15</div><div class="i">[5]</div></div></div>
+
+## Criando vetores com `c()`
+
+```{r}
+altura <- c(12, 14, 11, 13, 15)
+altura
+```
+
+A função `c()` **combina** valores em um vetor.
+
+## Funções úteis para vetores
+
+```{r}
+length(altura)  # número de observações
+sum(altura)     # soma
+mean(altura)    # média
+min(altura)     # menor valor
+max(altura)     # maior valor
+sd(altura)      # desvio padrão amostral
+```
+
+## Criando sequências e repetições
+
+```{r}
+seq(0, 90, by = 3)
+rep(c(1, 2), times = 3)
+class(altura)
+```
+
+## Consultando elementos com `[ ]`
+
+<div class="vetor"><span class="vnome">altura</span><div class="cx sel"><div class="v">12</div><div class="i">[1]</div></div><div class="cx"><div class="v">14</div><div class="i">[2]</div></div><div class="cx"><div class="v">11</div><div class="i">[3]</div></div><div class="cx"><div class="v">13</div><div class="i">[4]</div></div><div class="cx sel"><div class="v">15</div><div class="i">[5]</div></div></div>
+
+```{r}
+altura[3]         # a terceira planta
+altura[c(1, 5)]   # plantas 1 e 5
+altura[2:4]       # um intervalo
+altura[-3]        # tudo, exceto a 3ª (o vetor original não muda)
+```
+
+## Operações com todos os elementos
+
+Uma vantagem dos vetores: operamos em **todos os elementos de uma vez**.
+
+```{r}
+altura * 10    # cm para mm
+altura / 100   # cm para m
+altura^2
+```
+
+## Operações entre vetores
+
+As mesmas cinco plantas foram medidas de novo:
+
+```{r}
+altura_inicial <- c(12, 14, 11, 13, 15)
+altura_final   <- c(17, 18, 16, 19, 20)
+
+crescimento <- altura_final - altura_inicial
+crescimento
+mean(crescimento)
+```
+
+## Praticando: vetores {.smaller}
+
+::: {.pratica}
+1. Consulte a altura da quarta planta.
+2. Consulte as alturas das plantas 2, 3 e 5.
+3. Crie um vetor com as alturas das cinco plantas em milímetros.
+4. Calcule a soma das alturas usando `sum()`.
+5. Descubra qual foi o maior crescimento entre as duas avaliações.
+:::
+
+## Erros comuns com vetores
+
+```{r}
+#| error: true
+c(12, 14, 11
+```
+
+```{r}
+altura[6]      # posição que não existe
+c(1, "a", 3)   # tipos misturados: tudo vira texto
+```
+
+::: {.erro}
+- Esquecer a vírgula ou o parêntese em `c()`.
+- Índice fora do vetor devolve `NA`, sem avisar.
+- Um vetor só guarda **um tipo**: números misturados com texto viram texto.
+:::
+
+## O que aprendemos: vetores
+
+- `c()` cria vetores; `:`, `seq()` e `rep()` ajudam
+- `[ ]` consulta posições; o sinal `-` exclui
+- Operações atuam em todos os elementos de uma vez
+- `length()`, `sum()`, `mean()`, `min()`, `max()`, `sd()`
+
+# 5. Operadores lógicos e relacionais {.divisoria background-color="#741821"}
+
+## Selecionando por condição
+
+E se quisermos apenas as plantas que atendem a uma condição?
+
+Os **operadores relacionais** comparam valores e respondem sempre `TRUE` ou `FALSE`:
+
+| Operador | Significado      |
+|:--------:|------------------|
+| `>`      | Maior que        |
+| `<`      | Menor que        |
+| `>=`     | Maior ou igual a |
+| `<=`     | Menor ou igual a |
+| `==`     | Igual a          |
+| `!=`     | Diferente de     |
+
+## Comparações simples
+
+```{r}
+5 < 8
+50 > 100
+49 == 7
+49 == 7^2
+```
+
+## Comparando as alturas das plantas
+
+```{r}
+altura <- c(12, 14, 11, 13, 15)
+altura > 13
+```
+
+O R devolve um vetor de `TRUE`/`FALSE`, um para cada planta.
+
+```{r}
+altura == 14
+altura != 12
+```
+
+## Filtrando com `[ ]`
+
+Como ver só as alturas maiores que 13 cm?
+
+```{r}
+altura[altura > 13]
+```
+
+Quantas plantas atendem à condição? (`TRUE` vale 1 e `FALSE` vale 0)
+
+```{r}
+sum(altura > 13)
+```
+
+## Combinando condições
+
+| Operador | Significado                                      |
+|:--------:|--------------------------------------------------|
+| `&`      | E (as duas condições devem ser verdadeiras)      |
+| `\|`     | OU (pelo menos uma deve ser verdadeira)          |
+| `!`      | NÃO (inverte a condição)                         |
+
+```{r}
+altura[altura > 12 & altura < 15]   # entre 12 e 15 (exclusive)
+altura[altura < 12 | altura > 14]   # abaixo de 12 ou acima de 14
+altura[!(altura > 13)]              # o contrário de "maior que 13"
+```
+
+## Praticando: lógicos {.smaller}
+
+::: {.pratica}
+Com o vetor `altura`:
+
+1. Quais plantas têm altura superior a 12 cm?
+2. Quantas plantas têm 14 cm ou mais?
+3. Quais plantas têm altura diferente de 13 cm?
+4. Quais plantas têm altura entre 12 e 14 cm, incluindo os dois valores?
+
+**Desafio:** devolva só as alturas maiores que a média do experimento.
+:::
+
+## Erros comuns com lógicos
+
+::: {.erro}
+- `=` **atribui**, `==` **compara**. `altura = 14` não testa nada.
+- `&` e `|` combinam condições: escreva `altura > 12 & altura < 15`, não `12 < altura < 15`.
+- Comparar texto exige aspas: `nome == "Ana"`.
+:::
+
+## O que aprendemos: lógicos
+
+- `>`, `<`, `>=`, `<=`, `==`, `!=` devolvem `TRUE` ou `FALSE`
+- `vetor[condicao]` filtra os elementos
+- `&`, `|`, `!` combinam e invertem condições
+- `sum()` conta quantos `TRUE` existem
+
+# 6. Desafio final {.divisoria background-color="#741821"}
+
+## O novo experimento
+
+Foram avaliadas **seis plantas**, com alturas de:
+
+**18, 21, 19, 24, 20 e 22 cm.**
+
+Use o que aprendemos hoje para responder às questões a seguir. (~15 minutos)
+
+## Parte 1. Organizando e explorando os dados 
+
+::: {.pratica}
+1. Crie o vetor `altura_experimento` com as seis alturas.
+2. Quantas plantas foram avaliadas?
+3. Qual é a altura média? Guarde em `media_experimento`.
+4. Quais são a menor e a maior altura?
+5. Qual é a amplitude (maior − menor)?
+6. Qual é a altura da quinta planta?
+7. Converta as alturas para milímetros.
+:::
+
+## Parte 2. Selecionando observações
+
+::: {.pratica}
+8. Quais plantas têm altura superior a 20 cm?
+9. Quantas plantas têm 21 cm ou mais?
+10. Quais alturas estão entre 19 e 22 cm, incluindo os limites?
+11. Quantas plantas estão acima da média do experimento?
+:::
+
+## Parte 3. Um último desafio! 
+
+Após 15 dias, as seis plantas foram medidas novamente: **23, 25, 26, 28, 27 e 29 cm.**
+
+::: {.pratica}
+12. Crie `altura_final` com as alturas da segunda avaliação.
+13. Calcule o crescimento de cada planta.
+14. Qual planta teve o maior crescimento?
+15. Qual foi o crescimento médio?
+:::
+
+# Até o Dia 2! {.divisoria background-color="#741821"}
+
+## Para casa (opcional)
+
+- Refaça os desafios sem olhar os slides.
+- Conferir as respostas no **apêndice** ao final deste arquivo.
+- No Dia 2: tabelas (data frames), estatística descritiva e gráficos com `ggplot2`.
+
+::: {.atencao}
+Antes do Dia 2, instale os pacotes (com internet):
+
+`install.packages(c("ggplot2", "palmerpenguins"))`
+:::
+
+# Apêndice: respostas {.divisoria background-color="#741821"}
+
+## Respostas: calculadora
+
+```{r}
+17 %/% 5                   # plantas por grupo
+17 %% 5                    # sobram
+(14 + 11 + 15)             # plantas 2, 3 e 5
+15 - 11                    # mais alta menos mais baixa
+(12+14+11+13+15)/5         # média
+(1:10) * 3
+```
+
+## Respostas: objetos
+
+```{r}
+planta3 <- 11; planta4 <- 13; planta5 <- 15
+amplitude <- planta5 - planta3
+amplitude
+dobro <- planta4 * 2
+dobro
+```
+
+## Respostas: vetores
+
+```{r}
+altura <- c(12, 14, 11, 13, 15)
+altura_final <- c(17, 18, 16, 19, 20)
+altura[4]
+altura[c(2, 3, 5)]
+altura_mm <- altura * 10; altura_mm
+sum(altura)
+max(altura_final - altura)
+```
+
+## Respostas: lógicos
+
+```{r}
+altura[altura > 12]
+sum(altura >= 14)
+altura[altura != 13]
+altura[altura >= 12 & altura <= 14]
+altura[altura > mean(altura)]   # desafio
+```
+
+## Respostas: desafio final (1 e 2)
+
+```{r}
+altura_experimento <- c(18, 21, 19, 24, 20, 22)
+length(altura_experimento)
+media_experimento <- mean(altura_experimento); media_experimento
+min(altura_experimento); max(altura_experimento)
+max(altura_experimento) - min(altura_experimento)
+altura_experimento[5]
+altura_experimento * 10
+```
+
+```{r}
+altura_experimento[altura_experimento > 20]
+sum(altura_experimento >= 21)
+altura_experimento[altura_experimento >= 19 & altura_experimento <= 22]
+sum(altura_experimento > media_experimento)
+```
+
+## Respostas: desafio final (3)
+
+```{r}
+altura_final <- c(23, 25, 26, 28, 27, 29)
+crescimento <- altura_final - altura_experimento
+crescimento
+which(crescimento == max(crescimento))   # plantas 3, 5 e 6 empatam
+mean(crescimento)
+```
