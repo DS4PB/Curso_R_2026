@@ -17,6 +17,7 @@ format:
     fig-width: 8
     fig-height: 4.4
     fig-align: center
+    embed-resources: true
 execute:
   echo: true
   warning: false
