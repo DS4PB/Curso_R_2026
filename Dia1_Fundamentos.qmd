@@ -17,6 +17,8 @@ format:
     fig-width: 8
     fig-height: 4.4
     fig-align: center
+    embed-resources: true
+    multiplex: true
 execute:
   echo: true
   warning: false
@@ -26,9 +28,9 @@ execute:
 ## {.capa data-menu-title="Capa" data-visibility="uncounted"}
 
 ::: {.capa-lateral}
-![](imagens/Logo%20Lab%20de%20Ciência%20de%20Dados-06.png){fig-alt="Logo do Laboratório"}
+![](imagens/Logo%20Lab%20de%20Ciência%20de%20Dados-05.png){fig-alt="Logo do Laboratório"}
 
-![](imagens/01-Esalq-Versao-completa-Digital.png){fig-alt="Logo ESALQ/USP"}
+![](imagens/esalq_branco.png){fig-alt="Logo ESALQ/USP"}
 :::
 
 ::: {.capa-conteudo}
@@ -55,22 +57,31 @@ Piracicaba, SP • 2026
 ## Quem somos nós
 
 ::: {.columns}
-::: {.column width="50%"}
-**Angélica Costa Malheiros**
+::: {.column width="33%"}
+**Angélica C. Malheiros**
 
 ![](imagens/angélica.jpg){.foto width="40%"}
 
 Eng. Florestal, Doutoranda em Genética e Melhoramento de Plantas
 :::
 
-::: {.column width="50%"}
-**Bruna Marques Moreno**
+::: {.column width="33%"}
+**Bruna M. Moreno**
 
 ![](imagens/bruna.jpg){.foto width="40%"}
 
 Eng. Agrônoma, Doutoranda em Genética e Melhoramento de Plantas
 :::
+
+::: {.column width="33%"}
+**Saulo Chaves**
+
+![](imagens/saulo.jpg){.foto width="40%"}
+
+Professor, DS4PB Lab
 :::
+:::
+
 
 ## O curso em dois dias
 
@@ -93,8 +104,10 @@ Eng. Agrônoma, Doutoranda em Genética e Melhoramento de Plantas
 2. Estatística descritiva
 3. Gráficos com ggplot2
 4. Desafio com dados reais
+5. Listas
+6. `if`, `for` e `while`
+7. Família `apply`
 
-*Listas, `if/for/while`, funções e a família `apply` ficam no material extra.*
 :::
 :::
 
@@ -108,6 +121,7 @@ Ao final dos dois dias, vocês vão conseguir fazer isto sozinhos:
 
 ```{r}
 #| output-location: slide
+#| fig-align: center
 library(ggplot2)
 
 ggplot(palmerpenguins::penguins,
@@ -154,7 +168,7 @@ Instalamos **primeiro o R** e depois o RStudio.
 
 ## 3. Criar o projeto do R
 
-![](imagens/nova_pasta.gif)
+![](imagens/nova_pasta.gif){.gif .nostretch}
 
 ::: {.notes}
 Pare aqui e confirme que todos têm R e RStudio abertos antes de continuar. Reserve ~15 min para resolver instalações.
@@ -170,7 +184,7 @@ Onde escrevemos e guardamos o código.
 :::
 
 ::: {}
-**Ambiente** (alto, à direita)
+**Environment** (alto, à direita)
 
 Mostra os objetos que criamos.
 :::
@@ -220,6 +234,8 @@ Antes de organizar esses dados, vamos aprender algumas **operações matemática
 
 ## Adição e subtração
 
+![](imagens/plantas.png){.plantas .nostretch}
+
 Qual é a soma das alturas das plantas A e C?
 
 ```{r}
@@ -239,6 +255,8 @@ Peça para os alunos preverem o resultado antes de a saída aparecer.
 :::
 
 ## Multiplicação e divisão
+
+![](imagens/plantas.png){.plantas .nostretch}
 
 Três plantas com a altura da planta A: qual a soma de suas alturas?
 
@@ -318,9 +336,10 @@ O R segue a ordem da matemática. **Parênteses** mudam a ordem:
 5:(2 * 3 + 10)
 ```
 
-**Por que os resultados são diferentes?**
+:::{.center}
+**Os resultados serão diferentes?**
+:::
 
-Escreva sua previsão antes de executar.
 
 ## Desafio: resposta
 
@@ -329,10 +348,10 @@ Escreva sua previsão antes de executar.
 5:(2 * 3 + 10)
 ```
 
-- No primeiro, o `:` vem **antes** de `*` e `+`: o R gera `5:2` e depois opera sobre cada elemento.
-- No segundo, os parênteses forçam o cálculo de `2 * 3 + 10 = 16` antes da sequência.
+- No primeiro, o `:` vem **antes** de `*` e `+`: o R gera a sequência `5:2` e depois opera sobre cada elemento.
+- No segundo, os parênteses forçam o cálculo de `2 * 3 + 10 = 16` antes de gerar a sequência.
 
-## Praticando: calculadora {.smaller}
+## Praticando: Calculadora
 
 ::: {.pratica}
 Com as alturas das plantas (12, 14, 11, 13 e 15 cm), escreva comandos para:
@@ -353,18 +372,16 @@ Com as alturas das plantas (12, 14, 11, 13 e 15 cm), escreva comandos para:
 
 ## O que aprendemos: calculadora
 
-- Operações: `+`, `-`, `*`, `/`, `^`, `%/%`, `%%`
-- Funções: `sqrt()`, `log()`, `log10()`
-- Parênteses mudam a ordem das operações
-- O operador `:` cria sequências
+- Operações: `+`, `-`, `*`, `/`, `^`, `%/%`, `%%`;
+- Funções: `sqrt()`, `log()`, `log10()`;
+- Parênteses mudam a ordem das operações;
+- O operador `:` cria sequências.
 
 # 3. Criando e armazenando objetos {.divisoria background-color="#741821"}
 
-## Por que usar objetos?
+## Pra que usar objetos?
 
-E se precisássemos usar os mesmos valores várias vezes?
-
-Um **objeto** é uma "caixa com etiqueta": guardamos um valor e damos um nome a ele.
+Um **objeto** é uma "caixa": guardamos um valor e damos um nome a ele.
 
 ::: {.fluxo}
 ::: {.passo}
@@ -384,7 +401,9 @@ valor<br>`12`
 :::
 :::
 
-Atalho no RStudio: `Alt + -` digita o `<-`.
+:::{.destaque}
+Atalho no RStudio: `Alt + -` digita o `<-`
+:::
 
 ## Criando objetos
 
@@ -402,7 +421,9 @@ Para consultar o valor, basta escrever o nome:
 planta1
 ```
 
-Olhe o painel **Ambiente**: os objetos apareceram lá.
+Olhe o painel ***Enviroment***, os objetos apareceram lá.
+
+![](imagens/environment.png){.plantas .nostretch}
 
 ## Outras formas de criar e visualizar
 
@@ -419,7 +440,7 @@ planta6 <- 16; planta6
 ```
 
 ::: {.callout-warning}
-O R diferencia maiúsculas de minúsculas. `planta1` e `Planta1` são objetos diferentes.
+***O R diferencia maiúsculas de minúsculas***. `planta1` e `Planta1` são objetos diferentes.
 :::
 
 ## Operações com objetos
@@ -470,18 +491,16 @@ Planta1
 - Aspas **criam texto**: `"planta1"` não é o objeto `planta1`.
 :::
 
-## O que aprendemos: objetos
+## O que aprendemos sobre objetos
 
-- `<-` guarda um valor com um nome
-- Digitar o nome mostra o valor
-- Objetos entram em contas como se fossem os próprios valores
-- `rm()` remove objetos
+- `<-` guarda um valor com um nome;
+- Digitar o nome mostra o valor;
+- Objetos entram em contas como se fossem os próprios valores;
+- `rm()` remove objetos.
 
 # 4. Trabalhando com vetores {.divisoria background-color="#741821"}
 
 ## Por que vetores?
-
-Imagine 100 ou 1.000 plantas. Criar um objeto para cada uma seria prático?
 
 Um **vetor** guarda vários valores **do mesmo tipo** em um único objeto, cada um com sua posição (índice).
 
@@ -579,10 +598,10 @@ c(1, "a", 3)   # tipos misturados: tudo vira texto
 
 ## O que aprendemos: vetores
 
-- `c()` cria vetores; `:`, `seq()` e `rep()` ajudam
-- `[ ]` consulta posições; o sinal `-` exclui
-- Operações atuam em todos os elementos de uma vez
-- `length()`, `sum()`, `mean()`, `min()`, `max()`, `sd()`
+- `c()` cria vetores; `:`, `seq()` e `rep()` ajudam;
+- `[ ]` consulta posições; o sinal `-` exclui;
+- Operações atuam em todos os elementos de uma vez;
+- `length()`, `sum()`, `mean()`, `min()`, `max()`, `sd()`.
 
 # 5. Operadores lógicos e relacionais {.divisoria background-color="#741821"}
 
@@ -592,6 +611,7 @@ E se quisermos apenas as plantas que atendem a uma condição?
 
 Os **operadores relacionais** comparam valores e respondem sempre `TRUE` ou `FALSE`:
 
+:::{.center}
 | Operador | Significado      |
 |:--------:|------------------|
 | `>`      | Maior que        |
@@ -600,6 +620,7 @@ Os **operadores relacionais** comparam valores e respondem sempre `TRUE` ou `FAL
 | `<=`     | Menor ou igual a |
 | `==`     | Igual a          |
 | `!=`     | Diferente de     |
+:::
 
 ## Comparações simples
 
@@ -638,13 +659,14 @@ Quantas plantas atendem à condição? (`TRUE` vale 1 e `FALSE` vale 0)
 sum(altura > 13)
 ```
 
-## Combinando condições
-
+## Combinando condições{.center}
+:::{.center}
 | Operador | Significado                                      |
 |:--------:|--------------------------------------------------|
 | `&`      | E (as duas condições devem ser verdadeiras)      |
 | `\|`     | OU (pelo menos uma deve ser verdadeira)          |
 | `!`      | NÃO (inverte a condição)                         |
+:::
 
 ```{r}
 altura[altura > 12 & altura < 15]   # entre 12 e 15 (exclusive)
@@ -675,10 +697,10 @@ Com o vetor `altura`:
 
 ## O que aprendemos: lógicos
 
-- `>`, `<`, `>=`, `<=`, `==`, `!=` devolvem `TRUE` ou `FALSE`
-- `vetor[condicao]` filtra os elementos
-- `&`, `|`, `!` combinam e invertem condições
-- `sum()` conta quantos `TRUE` existem
+- `>`, `<`, `>=`, `<=`, `==`, `!=` devolvem `TRUE` ou `FALSE`;
+- `vetor[condicao]` filtra os elementos;
+- `&`, `|`, `!` combinam e invertem condições;
+- `sum()` conta quantos `TRUE` existem.
 
 # 6. Desafio final {.divisoria background-color="#741821"}
 
@@ -686,9 +708,11 @@ Com o vetor `altura`:
 
 Foram avaliadas **seis plantas**, com alturas de:
 
+:::{.center}
 **18, 21, 19, 24, 20 e 22 cm.**
+:::
 
-Use o que aprendemos hoje para responder às questões a seguir. (~15 minutos)
+Use o que aprendemos hoje para responder às questões a seguir. 
 
 ## Parte 1. Organizando e explorando os dados 
 
