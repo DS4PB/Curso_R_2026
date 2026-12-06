@@ -8,8 +8,7 @@ format:
     theme: [default, custom.scss]
     slide-number: true
     progress: true
-    hash: true
-    transition: fade
+    hash: false
     code-line-numbers: false
     code-copy: true
     width: 1280
@@ -71,22 +70,22 @@ Precisamos de três informações de cada participante:
 
 Vamos registrá-las em três vetores.
 
-## Criando os vetores {.smaller}
+## Criando os vetores
 
-**Primeiro, os nomes:**
+- Nomes:
 
 ```{r}
 nome <- c("x", "x", "x", "x", "x",
           "x", "x", "x", "x", "x")
 ```
 
-**Agora, as idades:**
+- Idades:
 
 ```{r}
 idade <- c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 ```
 
-**Por último, quem possui irmãos:**
+- Ter irmãos:
 
 ```{r}
 irmaos <- c(TRUE, FALSE, TRUE, TRUE, FALSE,
@@ -123,7 +122,7 @@ Cada estudante ocupa uma linha; as informações ficam em três colunas.
 Os vetores precisam ter comprimentos compatíveis. Aqui, todos possuem dez elementos.
 :::
 
-## Criando o data frame diretamente {.smaller}
+## Criando o data frame diretamente
 
 Também podemos construir o data frame sem criar os vetores separadamente:
 
@@ -140,7 +139,7 @@ As duas formas produzem o mesmo resultado.
 
 ## Conhecendo nosso data frame
 
-A função `View()` abre os dados em uma janela do RStudio:
+- `View()` 
 
 ```{r}
 #| eval: false
@@ -153,13 +152,15 @@ Para examinar a estrutura:
 str(dados_alunos)
 ```
 
-Mostra o número de observações, as variáveis e o tipo de dado de cada coluna.
-
 ## Resumo e dimensões
+
+- `summary()`
 
 ```{r}
 summary(dados_alunos)
 ```
+
+- Dimensões:
 
 ```{r}
 dim(dados_alunos)   # Número de linhas e colunas
@@ -167,7 +168,7 @@ nrow(dados_alunos)  # Número de linhas
 ncol(dados_alunos)  # Número de colunas
 ```
 
-## Vamos praticar! {.smaller}
+## Vamos praticar!
 
 1. Quantas observações existem no data frame?
 2. Quantas variáveis foram registradas?
@@ -176,25 +177,23 @@ ncol(dados_alunos)  # Número de colunas
 
 ## Consultando linhas e colunas
 
-Como nos vetores, usamos colchetes, mas agora com duas dimensões:
 
 **`dados[linha, coluna]`**
 
-Nome do quinto estudante:
 
 ```{r}
-dados_alunos[5, 1]
+dados_alunos[5, 1] #Nome do quinto estudante
 ```
 
-Todas as informações do décimo estudante (coluna vazia = todas as colunas):
+(coluna vazia = **todas as colunas**):
 
 ```{r}
 dados_alunos[10, ]
 ```
 
-## Linhas e colunas: mais exemplos
+## Linhas e colunas - mais exemplos
 
-Idades de todos os estudantes (linha vazia = todas as linhas):
+(linha vazia = **todas as linhas**):
 
 ```{r}
 dados_alunos[, 2]
@@ -214,19 +213,15 @@ dados_alunos$idade
 dados_alunos$irmaos
 ```
 
-Permite acessar uma variável pelo nome, sem precisar lembrar sua posição na tabela.
-
 ## Selecionando observações com condições
 
-**Quais estudantes possuem 20 anos ou mais?**
+- **Quais estudantes possuem 20 anos ou mais?**
 
-Primeiro, identificamos quais observações atendem à condição:
 
 ```{r}
 dados_alunos$idade >= 20
 ```
 
-Depois, consultamos apenas os nomes:
 
 ```{r}
 dados_alunos$nome[dados_alunos$idade >= 20]
@@ -240,42 +235,48 @@ dados_alunos[dados_alunos$idade >= 20, ]
 
 ## Mais consultas
 
-**Qual é a idade da estudante fulana?**
+Qual é a idade da estudante fulana?
 
 ```{r}
 dados_alunos$idade[dados_alunos$nome == "fulana"]
 ```
 
-**Quais estudantes não possuem irmãos?**
+Quais estudantes não possuem irmãos?
 
 ```{r}
 dados_alunos$nome[dados_alunos$irmaos == FALSE]
 ```
 
-Estamos combinando conceitos já conhecidos: vetores, índices, operadores relacionais e valores lógicos.
-
 ## Consultando os nomes das variáveis
+
+- Nome das colunas
 
 ```{r}
 colnames(dados_alunos)
+```
+
+- Nome das linhas
+
+```{r}
 rownames(dados_alunos)
 ```
 
-Também podemos alterar os nomes das colunas:
+- Para alterar os nomes das colunas
 
 ```{r}
 colnames(dados_alunos) <- c("Nome", "Idade", "Irmaos")
 ```
 
 ## Atenção às maiúsculas
+:::{.callout-warning}
+O R diferencia maiúsculas de minúsculas. 
+:::
 
-O R diferencia maiúsculas de minúsculas. Após a alteração, precisamos usar os novos nomes:
+Após a alteração, precisamos usar os novos nomes:
 
 ```{r}
 dados_alunos$Idade
 ```
-
-## `letters` e `LETTERS`
 
 O R possui dois objetos com as letras do alfabeto:
 
@@ -290,9 +291,9 @@ z <- LETTERS[1:10]
 z
 ```
 
-## Aplicando ao nosso data frame
+## Aplicando ao nosso *data frame*
 
-Vamos identificar cada estudante com uma letra, usando `rownames()`:
+- `rownames()` para identificar is alunos
 
 ```{r}
 rownames(dados_alunos) <- LETTERS[1:10]
@@ -306,7 +307,7 @@ dados_alunos
 dados_alunos["C", ]
 ```
 
-## Vamos praticar! {.smaller}
+## Vamos praticar!
 
 Utilizando o data frame `dados_alunos`:
 
@@ -428,13 +429,13 @@ O primeiro par de colchetes acessa o elemento da lista; o segundo seleciona uma 
 
 ## Consultando a lista da turma
 
-**Nome do sétimo estudante:**
+Nome do sétimo estudante:
 
 ```{r}
 lista_alunos[[1]][7]
 ```
 
-**Idade do quarto estudante:**
+Idade do quarto estudante:
 
 ```{r}
 lista_alunos_nomeada$Idades[4]
@@ -488,7 +489,7 @@ str(idade)
 
 Soma de todos os valores dividida pelo número de observações.
 
-**Qual é a idade média dos participantes da turma?**
+Qual é a idade média dos participantes da turma?
 
 ```{r}
 mean(idade)
@@ -544,7 +545,7 @@ summary(dados_alunos)
 
 O resultado depende do tipo de dado de cada coluna.
 
-## Vamos praticar! {.smaller}
+## Vamos praticar!
 
 Utilizando as idades da turma:
 
@@ -710,13 +711,13 @@ for (i in 1:multiplicadores) {
 }
 ```
 
-## Vamos praticar! {.smaller}
+## Vamos praticar!
 
 1. Utilize um `for` para apresentar os dez primeiros múltiplos de 4.
 2. Modifique o código para apresentar os cinco primeiros múltiplos de 12.
 3. Crie um `for` que apresente o quadrado dos números de 1 a 10.
 
-## Repetição: `while`
+## Como fazer repetições
 
 - `for`: percorre uma sequência de elementos.
 - `while`: executa comandos **enquanto** determinada condição for verdadeira.
