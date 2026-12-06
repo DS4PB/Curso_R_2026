@@ -132,6 +132,11 @@ $code-color: $vinho;
   max-height: 200px !important;
   height: auto !important;
 }
+
+.reveal .slides section img.gif {
+  max-height: 800px !important;
+  height: auto !important;
+}
 .reveal .slides section figure,
 .reveal .slides section .quarto-figure { margin: 0; width: 100%; }
 .reveal .slides section figcaption,
@@ -304,7 +309,7 @@ $code-color: $vinho;
   width: auto !important;
 }
 .reveal .logo-rodape {
-  position: fixed; left: 45px; bottom: 28px;
+  position: fixed; left: 45px; bottom: 24px;
   height: 30px; width: auto;
   margin: 0; border: 0; box-shadow: none; z-index: 20;
 }
@@ -344,39 +349,56 @@ $code-color: $vinho;
 .reveal .cinza { color: $cinza; }
 
 /* ========== CAPA ASSIMÉTRICA (1/3 VINHO / 2/3 CONTEÚDO) ========== */
+.reveal .slides section.capa,
 .reveal .slides section.capa.present {
-  position: relative;
-  display: block !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1280px !important;
+  height: 720px !important;
   padding: 0 !important;
   margin: 0 !important;
+  display: block !important;
   text-align: left;
 }
 
-.capa-lateral {
+.reveal .slides section.capa .capa-lateral {
   position: absolute;
-  top: 0; left: 0; bottom: 0;
-  width: 33.333%;
+  top: 0;
+  left: 0;
+  width: 426.66px; /* 1/3 de 1280px */
+  height: 720px;
   background-color: $vinho;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end; /* logos empilhados na parte de baixo */
   align-items: center;
-  gap: 44px;
+  gap: 24px;
   padding: 36px 24px;
   box-sizing: border-box;
 }
-.capa-lateral img {
+
+.reveal .slides section.capa .capa-lateral p {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.reveal .slides section.capa .capa-lateral img {
   max-width: 82% !important;
   width: auto !important;
   height: auto !important;
-  max-height: 150px !important;
+  max-height: 196px !important;
   object-fit: contain;
   margin: 0 !important;
 }
 
-.capa-conteudo {
-  margin-left: 33.333%;
-  height: 100%;
+.reveal .slides section.capa .capa-conteudo {
+  position: absolute;
+  top: 0;
+  left: 426.66px; /* começa logo após 1/3 */
+  width: 853.34px; /* 2/3 de 1280px */
+  height: 720px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -385,19 +407,113 @@ $code-color: $vinho;
   padding: 48px 64px;
   box-sizing: border-box;
 }
-.capa-conteudo .capa-topo {
-  display: flex; align-items: center; justify-content: space-between;
-  width: 100%; gap: 24px;
+
+.reveal .slides section.capa .capa-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
 }
-.capa-conteudo .capa-inst { font-size: 0.6em; line-height: 1.4; color: $cinza; text-align: left; }
-.capa-conteudo .capa-titulo {
-  font-weight: 700; font-size: 1.75em; line-height: 1.2;
-  color: $vinho; width: 100%;
-  padding-bottom: 0.35em; border-bottom: 5px solid $verde;
+
+.reveal .slides section.capa .capa-inst {
+  font-size: 0.6em;
+  line-height: 1.4;
+  color: $cinza;
+  text-align: left;
 }
-.capa-conteudo .capa-aula {
-  display: block; margin-top: .3em;
-  font-size: .5em; font-weight: 600; color: $cinza;
+
+.reveal .slides section.capa .capa-titulo {
+  font-weight: 700;
+  font-size: 1.75em;
+  line-height: 1.2;
+  color: $vinho;
+  width: 100%;
+  padding-bottom: 0.35em;
+  border-bottom: 5px solid $verde;
 }
-.capa-conteudo .capa-autor { font-size: 0.85em; }
-.capa-conteudo .capa-rodape { font-size: 0.5em; color: $cinza; line-height: 1.5; }
+
+.reveal .slides section.capa .capa-aula {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.5em;
+  font-weight: 600;
+  color: $cinza;
+}
+
+.reveal .slides section.capa .capa-autor {
+  font-size: 0.85em;
+}
+
+.reveal .slides section.capa .capa-rodape {
+  font-size: 0.5em;
+  color: $cinza;
+  line-height: 1.5;
+}
+/* ========== CENTRALIZAÇÃO VIA {.center} ========== */
+
+/* 1. Em um parágrafo, div ou bloco específico:  Texto aqui {.center}  ou  ::: {.center} ... ::: */
+.reveal .slides section .center,
+.reveal .slides section p.center,
+.reveal .slides section div.center {
+  text-align: center !important;
+  align-self: center;
+}
+
+/* Garante que parágrafos dentro de um bloco ::: {.center} também centralizem */
+.reveal .slides section .center p {
+  text-align: center !important;
+}
+
+/* 2. Se colocar {.center} no título do slide:  ## Meu título {.center} */
+.reveal .slides section > h2.center {
+  text-align: center !important;
+}
+
+/* 3. Se colocar {.center} no slide inteiro:  ## Slide centralizado {.center} */
+.reveal .slides section.center.present:not(.stack) {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.reveal .slides section.center.present:not(.stack) ul,
+.reveal .slides section.center.present:not(.stack) ol,
+.reveal .slides section.center.present:not(.stack) .texto {
+  text-align: center !important;
+}
+/* Colunas alinhadas pelo topo por padrão */
+.reveal .columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+.reveal .columns .column {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+}
+
+/* Garante que o bloco da foto ocupe a coluna e centralize a imagem */
+.reveal .slides section p:has(.foto),
+.reveal .slides section .foto:has(img) {
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  margin: 0.35em 0 !important;
+}
+
+.reveal .slides section img.foto,
+.reveal .slides section .foto img {
+  width: 165px !important; /* ajuste o tamanho das fotos aqui */
+  height: 165px !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  object-fit: cover;        /* mantém proporção sem esticar */
+  object-position: top;     /* evita cortar o topo da cabeça/cabelo */
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+}
