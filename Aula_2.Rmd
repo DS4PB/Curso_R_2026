@@ -139,13 +139,6 @@ nrow(dados_alunos)  # Número de linhas
 ncol(dados_alunos)  # Número de colunas
 ```
 
-**Vamos praticar!**
-
-1. Quantas observações existem no data frame?
-2. Quantas variáveis foram registradas?
-3. Qual é o tipo de dado armazenado em cada coluna?
-4. Qual é a menor e a maior idade dos estudantes?
-
 ### Consultando linhas e colunas
 
 Assim como utilizamos colchetes para consultar elementos de um vetor, podemos utilizá-los para acessar informações de um data frame.
